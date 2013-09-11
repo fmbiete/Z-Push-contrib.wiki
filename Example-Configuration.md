@@ -182,4 +182,37 @@ Options for the SMTP method selected. My prefferd choice is mail, so no options 
 
 # CalDAV Configuration
 
+BackendCalDAV configuration is short and simple _(/backend/caldav/config.php)_
+
+**define('CALDAV_SERVER', 'http://calendar.domain.com');**
+
+Server URL.
+
+**define('CALDAV_PORT', '80');**
+
+Server port.
+> Remeber to change http:// by https:// in the CALDAV_SERVER if your port is SSL.
+
+**define('CALDAV_PATH', '/caldav.php/%u/');**
+
+The path until your calendar. %u will be replaced with the username and %d with the domain.
+
+**define('CALDAV_PERSONAL', 'home');**
+
+Calendar.
+
+***
+
+For example I have a fixed calendar for every user
+
+_https://calendar.domain.com/caldav.php/test@domain.com/work/_
+
+So my configuration would be
+
+    define('CALDAV_SERVER', 'https://calendar.domain.com');
+    define('CALDAV_PORT', '443');
+    define('CALDAV_PATH', '/caldav.php/%u/');
+    define('CALDAV_PERSONAL', 'work');
+
+
 # CardDAV Configuration
