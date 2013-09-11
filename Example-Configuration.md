@@ -33,8 +33,152 @@ Here we will choose the backend to use.
 > define('BACKEND_PROVIDER', 'BackendCombined');
 
 # Combined Configuration
+This is the most difficult file to edit _(backend/combined/config.php)_
+
+You will find something like this:
+
+    return array(
+            //the order in which the backends are loaded.
+            //login only succeeds if all backend return true on login
+            //sending mail: the mail is sent with first backend that is able to send the mail
+            'backends' => array(
+                'i' => array(
+                    'name' => 'BackendIMAP',
+                ),
+                'z' => array(
+                    'name' => 'BackendZarafa',
+                ),
+                'm' => array(
+                    'name' => 'BackendMaildir',
+                ),
+                'v' => array(
+                    'name' => 'BackendVCardDir',
+                ),
+                'c' => array(
+                    'name' => 'BackendCalDAV',
+                ),
+                'l' => array(
+                    'name' => 'BackendLDAP',
+                ),
+                'd' => array(
+                    'name' => 'BackendCardDAV',
+                ),
+            ),
+            'delimiter' => '/',
+            //force one type of folder to one backend
+            //it must match one of the above defined backends
+            'folderbackend' => array(
+                SYNC_FOLDER_TYPE_INBOX => 'i',
+                SYNC_FOLDER_TYPE_DRAFTS => 'i',
+                SYNC_FOLDER_TYPE_WASTEBASKET => 'i',
+                SYNC_FOLDER_TYPE_SENTMAIL => 'i',
+                SYNC_FOLDER_TYPE_OUTBOX => 'i',
+                SYNC_FOLDER_TYPE_TASK => 'z',
+                SYNC_FOLDER_TYPE_APPOINTMENT => 'z',
+                SYNC_FOLDER_TYPE_CONTACT => 'z',
+                SYNC_FOLDER_TYPE_NOTE => 'z',
+                SYNC_FOLDER_TYPE_JOURNAL => 'z',
+                SYNC_FOLDER_TYPE_OTHER => 'i',
+                SYNC_FOLDER_TYPE_USER_MAIL => 'i',
+                SYNC_FOLDER_TYPE_USER_APPOINTMENT => 'z',
+                SYNC_FOLDER_TYPE_USER_CONTACT => 'z',
+                SYNC_FOLDER_TYPE_USER_TASK => 'z',
+                SYNC_FOLDER_TYPE_USER_JOURNAL => 'z',
+                SYNC_FOLDER_TYPE_USER_NOTE => 'z',
+                SYNC_FOLDER_TYPE_UNKNOWN => 'z',
+            ),
+            //creating a new folder in the root folder should create a folder in one backend
+            'rootcreatefolderbackend' => 'i',
+        );
+
+You will replace it with something like this:
+
+    return array(
+            //the order in which the backends are loaded.
+            //login only succeeds if all backend return true on login
+            //sending mail: the mail is sent with first backend that is able to send the mail
+            'backends' => array(
+                'i' => array(
+                    'name' => 'BackendIMAP',
+                ),
+                'c' => array(
+                    'name' => 'BackendCalDAV',
+                ),
+                'd' => array(
+                    'name' => 'BackendCardDAV',
+                ),
+            ),
+            'delimiter' => '/',
+            //force one type of folder to one backend
+            //it must match one of the above defined backends
+            'folderbackend' => array(
+                SYNC_FOLDER_TYPE_INBOX => 'i',
+                SYNC_FOLDER_TYPE_DRAFTS => 'i',
+                SYNC_FOLDER_TYPE_WASTEBASKET => 'i',
+                SYNC_FOLDER_TYPE_SENTMAIL => 'i',
+                SYNC_FOLDER_TYPE_OUTBOX => 'i',
+                SYNC_FOLDER_TYPE_TASK => 'c',
+                SYNC_FOLDER_TYPE_APPOINTMENT => 'c',
+                SYNC_FOLDER_TYPE_CONTACT => 'd',
+                SYNC_FOLDER_TYPE_NOTE => 'c',
+                SYNC_FOLDER_TYPE_JOURNAL => 'c',
+                SYNC_FOLDER_TYPE_OTHER => 'i',
+                SYNC_FOLDER_TYPE_USER_MAIL => 'i',
+                SYNC_FOLDER_TYPE_USER_APPOINTMENT => 'c',
+                SYNC_FOLDER_TYPE_USER_CONTACT => 'd',
+                SYNC_FOLDER_TYPE_USER_TASK => 'c',
+                SYNC_FOLDER_TYPE_USER_JOURNAL => 'c',
+                SYNC_FOLDER_TYPE_USER_NOTE => 'c',
+                SYNC_FOLDER_TYPE_UNKNOWN => 'i',
+            ),
+            //creating a new folder in the root folder should create a folder in one backend
+            'rootcreatefolderbackend' => 'i',
+        );
+
+We have removed the unused backends (we don't want them loaded, so yeah remove them!!).
+
+And we have associated the object types with the correct backend (messages: imap, contacts: carddav, task,note,journal,appointment: caldav).
 
 # IMAP Configuration
+Now it's the turn for the BackendIMAP _(/backend/imap/config.php)_
+
+**define('IMAP_SERVER', 'localhost');**
+
+Your IMAP server
+> define('IMAP_SERVER', 'imap.domain.com');
+
+**define('IMAP_PORT', 143);**
+
+The IMAP port
+
+**define('IMAP_OPTIONS', '/notls/norsh');**
+
+Connection options, if unsure leave it alone.
+
+**define('IMAP_DEFAULTFROM', '');**
+
+If your users don't set the FROM header in the messages sent... But it's safe to leave blank.
+
+**define('IMAP_SENTFOLDER', '');**
+
+The Sent folder name. It's better to leave blank.
+
+**define('IMAP_INLINE_FORWARD', true);**
+
+If false, your forwarded messages will be in an attached .eml file. I preffer to have the forwarded messages behind my text.
+
+**define('IMAP_EXCLUDED_FOLDERS', '');**
+
+List of folders you will ignore in your IMAP server. For example I ignore the sieve rules folder, and the spam.
+> define('IMAP_EXCLUDED_FOLDERS', 'dovecot.sieve|spam');
+
+**define('IMAP_SMTP_METHOD', 'mail');**
+
+The send method used for your user messages. You can use mail here if your server has Postfix as MTA.
+
+**$imap_smtp_params = array();**
+
+Options for the SMTP method selected. My prefferd choice is mail, so no options here.
 
 # CalDAV Configuration
 
