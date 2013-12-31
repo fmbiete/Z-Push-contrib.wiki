@@ -295,3 +295,19 @@ If the CardDAV server supports the FN attribute for searches.
 * **SabreDav, Owncloud and SOGo** don't.
 
     Setting this to true will search by FN. If false will search by sn, givenName and email. It's safe to leave it as false.
+
+
+***
+
+For example **SOGo** configuration for the online demo would be:
+
+    define('CARDDAV_PROTOCOL', 'http');
+    define('CARDDAV_SERVER', 'sogo-demo.inverse.ca');
+    define('CARDDAV_PORT', '80');
+    define('CARDDAV_PATH', '/SOGo/dav/%u/Contacts/');
+    define('CARDDAV_DEFAULT_PATH', '/SOGo/dav/%u/Contacts/personal/');
+    define('CARDDAV_GAL_PATH', '/SOGo/dav/%u/Contacts/GAL/');
+    define('CARDDAV_GAL_MIN_LENGTH', 5);
+    define('CARDDAV_CONTACTS_FOLDER_NAME', '%u Addressbook');
+    define('CARDDAV_SUPPORTS_SYNC', false);
+    define('CARDDAV_SUPPORTS_FN_SEARCH', false);
