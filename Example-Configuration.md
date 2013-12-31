@@ -178,7 +178,7 @@ The send method used for your user messages. You can use mail here if your serve
 
 **$imap_smtp_params = array();**
 
-Options for the SMTP method selected. My prefferd choice is mail, so no options here.
+Options for the SMTP method selected. My preffered choice is mail, so no options here.
 
 # CalDAV Configuration
 
@@ -216,3 +216,82 @@ So my configuration would be
 
 
 # CardDAV Configuration
+
+BackendCalDAV configuration is more complex, but easy enough _(/backend/carddav/config.php)_
+
+**define('CARDDAV_PROTOCOL', 'https');**
+
+What protocol is used in your server: http or https.
+
+**define('CARDDAV_SERVER', 'localhost');**
+
+Server name
+
+**define('CARDDAV_PORT', '443');**
+
+Server port
+
+**define('CARDDAV_PATH', '/caldav.php/%u/');**
+
+Server path to the addressbook, or the principal that contains the addressbooks
+If your user has more than 1 addressbook point it to the principal.
+    
+    Example: user test@domain.com will have 2 addressbooks
+    http://localhost/caldav.php/test@domain.com/addresses/personal
+    http://localhost/caldav.php/test@domain.com/addresses/work
+    You set the CARDDAV_PATH to '/caldav.php/%u/addresses/' and "personal" and "work" will be autodiscovered
+
+%u: will be replaced with the username
+%d: will be replaced with the domain
+Remember to add the trailing /
+
+**define('CARDDAV_DEFAULT_PATH', '/caldav.php/%u/addresses/');**
+
+Server path to the default addressbook.
+Mobile devices will create new contacts here. It must be under CARDDAV_PATH for every user.
+
+%u: will be replaced with the username
+%d: will be replaced with the domain
+Remember to add the trailing /
+
+
+**define('CARDDAV_GAL_PATH', '/caldav.php/%d/GAL/');**
+
+Server path to the GAL addressbook. This addressbook is readonly and searchable by the user, but it will NOT be synced.
+If you don't want GAL, comment it.
+
+%u: will be replaced with the username
+%d: will be replaced with the domain
+Remember to add the trailing /
+
+
+**define('CARDDAV_GAL_MIN_LENGTH', 5);**
+
+Minimal length for the search pattern to do the real search. So if you put here 5, the server will only give a response after you input 5 letters in your mobile device.
+
+**define('CARDDAV_CONTACTS_FOLDER_NAME', '%u Addressbook');**
+
+Addressbook display name, the name showed in the mobile device. You can put whatever you want here.
+
+%u: will be replaced with the username
+%d: will be replaced with the domain
+
+
+**define('CARDDAV_SUPPORTS_SYNC', false);**
+
+If the CardDAV server supports the "sync-collection" operation.
+
+* **DAViCal** supports it, and it's faster, so set it to **true** if that's your server.
+
+* **SabreDav, Owncloud and SOGo** don't support it, so set it to **false**.
+
+    Setting this to false will work with most servers, but it will be slower: 1 petition for all the hrefs, and 1 petition for each vcard. If you can, open a enhacement petition for your server.
+
+**define('CARDDAV_SUPPORTS_FN_SEARCH', false);**
+
+If the CardDAV server supports the FN attribute for searches.
+
+* **DAViCal** supports it
+* **SabreDav, Owncloud and SOGo** don't.
+
+    Setting this to true will search by FN. If false will search by sn, givenName and email. It's safe to leave it as false.
