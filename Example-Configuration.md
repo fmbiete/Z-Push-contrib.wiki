@@ -296,6 +296,13 @@ If the CardDAV server supports the FN attribute for searches.
 
     Setting this to true will search by FN. If false will search by sn, givenName and email. It's safe to leave it as false.
 
+**define('CARDDAV_URL_VCARD_EXTENSION', '.vcf');**
+
+If your carddav server needs to use file extension to recover a vcard.
+
+* **Davical** needs it.
+* **SOGo official demo online** needs it, but some **SOGo installations** don't need it, so test it.
+
 
 ***
 
@@ -311,3 +318,4 @@ For example **SOGo** configuration for the online demo would be:
     define('CARDDAV_CONTACTS_FOLDER_NAME', '%u Addressbook');
     define('CARDDAV_SUPPORTS_SYNC', false);
     define('CARDDAV_SUPPORTS_FN_SEARCH', false);
+    define('CARDDAV_URL_VCARD_EXTENSION', '.vcf');
