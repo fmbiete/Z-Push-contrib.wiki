@@ -5,8 +5,8 @@ Mappings are created and removed by z-push-admin. The full name of the backend i
 ## Command examples:
 
     ./z-push-admin.php -a ...
-          map -u username@domain.tld -b BackendIMAP -t username_domain
-          map -u username@domain.tld -b BackendCalDAV -t other_user_name
+          map -u username@domain.tld -b BackendIMAP -m username_domain
+          map -u username@domain.tld -b BackendCalDAV -m other_user_name
           unmap -u username@domain.tld -b BackendIMAP
 
 
